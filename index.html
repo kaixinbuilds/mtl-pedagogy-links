@@ -87,7 +87,7 @@ footer p{max-width:80ch;margin:0 0 8px}
 <div class="controls" style="margin-bottom:6px">
 <div class="grp" id="f-lvl" role="group" aria-label="Levels shown"><span>Levels</span></div>
 </div>
-<p class="note" style="margin:0 0 12px">A link shows if any of its levels is on. Research that spans levels is tagged with each one.</p>
+<p class="note" style="margin:0 0 12px">A link shows if any of its levels is on. Research that spans levels is tagged with each one. Primary (adapt) holds primary-school posts whose idea carries over to secondary.</p>
 <div class="note" id="lvnote" style="margin:0 0 12px" hidden></div>
 <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
 <p class="note">Each number counts links for that component, language and the levels you have on. Gold cells have no specific link yet, which shows a gap in this list and not necessarily in the field. "Any language" counts general studies, which also appear when you pick CL, ML or TL. Syllabuses are under "Useful across all components".</p>
@@ -127,7 +127,7 @@ Use 关键字 on the list, not the search icon on the main SCCL site, which did 
 <p><strong>Papers behind an NIE login.</strong> MOE accounts do not open these, and the repository has no request-a-copy button. Read the abstract first, then ask the NIE Library (libris@nie.edu.sg, listed on the <a href="https://www.ntu.edu.sg/nie/contact-us" target="_blank" rel="noopener">NIE contact page</a>) whether a copy can be provided.</p>
 <p><strong>How items were sorted.</strong> Conference items are filed by title, and some levels come from the public abstract, without reading the full paper, so check the fit before you rely on one. Older courses are mapped to the closest level: Express and Special to G3, Normal (Academic) to G2, Normal (Technical) and Basic to G1, and Higher to HMT. "Course not stated" means the source names secondary but no course. Email and composition types are tagged only where the title or note names them.</p>
 <p><strong>Evidence tags.</strong> Meta-analysis: pooled review of many studies. Singapore: a study set in Singapore. L2 elsewhere: second-language study outside Singapore MTL. L1 elsewhere: first-language study outside Singapore. Practice: teacher sharing or theory. Official: MOE, SEAB or a language centre.</p>
-<p>Links checked 8 Nov 2026. Secondary only: primary items have been removed. Rights in every linked work stay with its owners.</p>
+<p>Links checked 8 Nov 2026; SgLDC posts added 18 Dec 2026. Primary posts are kept only where the idea adapts to secondary; they sit under the Primary (adapt) level and are listed last. Rights in every linked work stay with its owners.</p>
 </footer>
 </div>
 
@@ -143,7 +143,7 @@ const PAPERS=[
 ];
 const ITEMS=PAPERS.flatMap(p=>p.items.map(i=>({...i,p:p.p})));
 const LANGS=["CL","ML","TL"];
-const LVLS=[["g1","G1"],["g2","G2"],["g3","G3"],["hmt","HMT"],["none","Course not stated"]];
+const LVLS=[["g1","G1"],["g2","G2"],["g3","G3"],["hmt","HMT"],["none","Course not stated"],["pri","Primary (adapt)"]];
 const conf=id=>"https://tlcsl.sccl.sg/microabstract.aspx?abstractId="+id;
 const sbm=k=>"https://sites.google.com/view/sbm2026/kumpulan-"+k;
 const sb=s=>"https://www.sccl.sg/zh/research/sccl-school-based-research/"+s;
@@ -391,6 +391,38 @@ const D=[
 {L:["g1", "g2", "g3", "hmt"],l:"CL",c:["gen"],v:"sec",lv:"Sec 1, all courses",t:"Unit 1 textbook components across courses",u:"https://www.facebook.com/groups/sglearningdesigners/posts/1027224781098699/",a:"sgldc",e:"Practice",s:"SgLDC"},
 {L:["g1", "g2", "g3", "hmt"],l:"CL",c:["gen"],v:"sec",lv:"Sec 1, all courses",t:"Unit 4 SLS links and resources across courses",u:"https://www.facebook.com/groups/sglearningdesigners/posts/1124869714667538/",a:"sgldc",e:"Practice",s:"SgLDC"},
 {L:["g1", "g2", "g3", "hmt"],l:"ML",c:["gen"],v:"sec",lv:"Sec, all courses",t:"SLS group for sharing past ML e-SBA papers",u:"https://www.facebook.com/groups/sglearningdesigners/posts/1925472617940573/",a:"sgldc",e:"Practice",s:"SgLDC"},
+/* ---------- SgLDC: added 18 Dec 2026, secondary ---------- */
+{L:[],l:"CL",c:["oe","sp"],v:"sec",lv:"Sec, lower-progress students",t:"Using enhanced LEA (speech and text) to scaffold reading for lower-progress students",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2536092063545289/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Students talk through a text with LEA before answering; video of the trial included."},
+{L:[],l:"CL",c:["ra"],v:"sec",lv:"Sec 4, course not stated",t:"Edcafe chatbots for read-aloud (朗读) practice with instant feedback",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2288120858342412/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Set-up steps for remedial read-aloud practice; signs in with iCON."},
+{L:[],l:"CL",c:["ra"],v:"all",lv:"Level not stated",t:"PracRead: free Chinese read-aloud practice tool, no login",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2555273461627149/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Web tool for daily practice outside SLS Speech Evaluation; works on phones and laptops."},
+{L:["g1","g2","g3","hmt"],l:"ALL",c:["ra"],v:"sec",lv:"All levels",t:"243 Oral Practice modules with Speech Evaluation in the MOE Library",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2410847549403075/",a:"sgldc",e:"Official",s:"SgLDC",n:"Students search \"Oral Practice\" in the MOE Library for self-directed read-aloud practice in EL and MTL."},
+{L:["g3"],l:"ML",c:["gen"],v:"sec",lv:"Sec 1 Express",t:"Blended, experiential lesson on traditional food for Unit 6 (Jemput Makan!)",u:"https://www.facebook.com/groups/sglearningdesigners/posts/1416890022132171/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],l:"CL",c:["la"],v:"all",lv:"Level not stated",t:"WordDash《字词大逃亡》: arcade-style game for 字词 revision",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2574148276406334/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Teacher-designed with AI. Check the word list against your unit before use."},
+{L:[],l:"ALL",c:["la","oe"],v:"all",lv:"Level not stated",t:"Word game and interactive passage generator from an Excel list",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2503841133437049/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Upload a spreadsheet of words or a passage, then export a ZIP for SLS or HTML for Google Sites. Written for CL, works for any language."},
+{L:[],l:"CL",c:["gen"],v:"all",lv:"Level not stated",t:"NotebookLM prompts for turning a unit's texts into a teaching slide deck",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2456418628179300/",a:"sgldc",e:"Practice",s:"SgLDC",n:"In Chinese. Build a knowledge base from the unit first, then use the prompts. Useful for PLC sharing."},
+/* ---------- SgLDC: primary posts whose idea adapts to secondary ---------- */
+{L:[],v:"pri",l:"CL",c:["la"],lv:"P1 to P4",t:"HanziQuery: find which 识读字 pupils met in which primary level and unit",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2553108421843653/",a:"sgldc",e:"Practice",s:"SgLDC",n:"For Sec 1: check whether a word in a text or paper was taught in primary before assuming students know it."},
+{L:[],v:"pri",l:"CL",c:["la"],lv:"P1 and P2",t:"Hanyu Pinyin typing game with tone-marked feedback, source code included",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2420573918430438/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Swap in your own word list for G1 typing practice. Can log answers to Google Sheets; set-up guide in the post."},
+{L:[],v:"pri",l:"CL",c:["la"],lv:"P1",t:"Word recognition game built with an AI app builder (Base44)",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2411210752700088/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Same aim as the Sec 2 G1 speech-to-text game; compare the two designs."},
+{L:[],v:"pri",l:"CL",c:["la"],lv:"P3, lower readiness",t:"Same learning goal, different scaffolds for 听写 revision",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2465276270626869/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Adds cues beyond Hanyu Pinyin without lowering the target. Relevant to G1 differentiation."},
+{L:[],v:"pri",l:"CL",c:["la"],lv:"P5 HCL",t:"Vocabulary consolidation where students find their own gaps",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2484175742070255/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",l:"CL",c:["oe","sp"],lv:"P5",t:"LEA Speech voice role-play with SALiS after reading a text",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2567817740372721/",a:"sgldc",e:"Practice",s:"SgLDC",n:"SALiS plays a character; pupils talk through the text, then return to it to find evidence. Lessons are in the SG Pri CL Community on SLS."},
+{L:[],v:"pri",l:"CL",c:["oe"],lv:"P6",t:"Chatbot as control tower for a station-based Amazing Race on 《窃读记》",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2056217724866061/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",l:"CL",c:["sp"],lv:"P5",t:"Oral exam lesson package: PEEL with SLS and an AI assistant",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2498851947269301/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",l:"CL",c:["sp"],lv:"Upper primary",t:"PLT package: SALiS to improve oral responses",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2340592046428626/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",l:"CL",c:["sp"],lv:"Upper primary",t:"PLC lesson on content-rich answers to opinion questions in oral",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2283363382151493/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",l:"CL",c:["sp"],lv:"P6",t:"Oral conversation lessons with a chatbot, teacher in the loop",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2140892566398576/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Two SLS lessons on neighbourhood harmony and cyber wellness, linked in the post."},
+{L:[],v:"pri",l:"CL",c:["ra","sp"],lv:"Primary",t:"A simple app for oral exam practice at home",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2432705870550576/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",l:"CL",c:["sp","ra"],lv:"Any level",t:"Using NotebookLM to transcribe and evaluate students' recorded oral answers in bulk",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2127289131092253/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Works for Chinese audio. Check your school's data rules before uploading student recordings."},
+{L:[],v:"pri",l:"CL",c:["gen"],lv:"P5",t:"Making a visual summary, comic, word cards and board game for one text with AI images",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2351430375344793/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",cs:"nar",l:"CL",c:["comp"],lv:"Upper primary",t:"Teaching dialogue in picture composition",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2221903811630784/",a:"sgldc",e:"Practice",s:"SgLDC",n:"The post sets out age guidance for AI use."},
+{L:[],v:"pri",cs:"",l:"ML",c:["comp"],lv:"P4",t:"AI text-to-image for descriptive writing",u:"https://www.facebook.com/groups/sglearningdesigners/posts/1751824245305412/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Four worked examples with prompts."},
+{L:[],v:"pri",cs:"nar",l:"ML",c:["comp"],lv:"P5",t:"Escape room for narrative composition revision",u:"https://www.facebook.com/groups/sglearningdesigners/posts/1095497844271392/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",l:"ML",c:["sp"],lv:"P3 and P4",t:"Picture description with S.O.A.P.S, plus an oral skills package",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2221912054963293/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Two SLS modules from a PLT."},
+{L:[],v:"pri",l:"TL",c:["sp"],lv:"P6",t:"Visual stimulus for oral: Think, Organise, Speak with cooperative learning and AI",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2439948796492950/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Closest primary match to the secondary video stimulus conversation."},
+{L:[],v:"pri",cs:"",l:"TL",c:["comp"],lv:"P6",t:"Composition writing with AI tools",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2336512400169924/",a:"sgldc",e:"Practice",s:"SgLDC"},
+{L:[],v:"pri",cs:"",l:"TL",c:["comp"],lv:"Upper primary",t:"Tamil and Malay composition package from one school's MTL teachers",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2336024266885404/",a:"sgldc",e:"Practice",s:"SgLDC",n:"Covers Malay as well."},
+{L:[],v:"pri",l:"TL",c:["la"],lv:"Primary",t:"AI practice for Tamil homonyms (ஒலிவேறுபாடு)",u:"https://www.facebook.com/groups/sglearningdesigners/posts/2447175842436912/",a:"sgldc",e:"Practice",s:"SgLDC"},
 /* ---------- Research and official documents ---------- */
 {L:["g1", "g2", "g3", "hmt"],l:"CL",c:["gen"],v:"all",lv:"All levels",t:"SCCL older conference papers",u:"https://www.sccl.sg/zh/research/conference-papers",a:"chk",e:"Practice",s:"SCCL",n:"Under 研究与论文信息 > 会议论文. Not yet checked paper by paper."},
 {L:["g1", "g2", "g3", "hmt"],l:"CL",c:["gen"],v:"all",lv:"All levels",t:"《教研前线》e-journal",u:"https://www.sccl.sg/zh/resources/《教研前线》e-journal",a:"chk",e:"Practice",s:"SCCL",n:"Under 资源 > 教研前线. Not yet checked."},
@@ -485,7 +517,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LVN=Object.fromEntries(LVLS);
 const langOk=x=>st.lang==="all"||x.l===st.lang||x.l==="ALL";
-const lvlOk=x=>x.L.length?x.L.some(l=>st.lv.has(l)):st.lv.has("none");
+const lvlOk=x=>x.v==="pri"?st.lv.has("pri"):x.L.length?x.L.some(l=>st.lv.has(l)):st.lv.has("none");
 const item=k=>ITEMS.find(i=>i.k===k);
 function inComp(x,k,sub){
  if(k==="oral")return sub?x.c.includes(sub):x.c.includes("ra")||x.c.includes("sp");
@@ -493,13 +525,13 @@ function inComp(x,k,sub){
  if(sub===null||sub===undefined)return true;
  const v=x[item(k).f]||"";return v===sub||(v==="both"&&sub!=="");
 }
-const rank=x=>(x.L.length===1?0:x.L.length?1:2);
+const rank=x=>(x.v==="pri"?3:x.L.length===1?0:x.L.length?1:2);
 const COLS=[...LANGS,"ALL"];
 const colName=l=>l==="ALL"?"Any language":l;
 const cnt=(k,sub,l)=>D.filter(x=>x.l===l&&lvlOk(x)&&inComp(x,k,sub)).length;
 function row(x){
  const a=ACC[x.a]||ACC.open;
- const lv=x.L.length===4?'<span class="tag lvl">G1 to HMT</span>':x.L.length?x.L.map(l=>`<span class="tag lvl">${LVN[l]}</span>`).join(""):'<span class="tag lvl none">Course not stated</span>';
+ const lv=x.v==="pri"?'<span class="tag lvl none">Primary, adapt for Sec</span>':x.L.length===4?'<span class="tag lvl">G1 to HMT</span>':x.L.length?x.L.map(l=>`<span class="tag lvl">${LVN[l]}</span>`).join(""):'<span class="tag lvl none">Course not stated</span>';
  return `<li><a class="t" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`+
  (x.n?`<p class="n">${esc(x.n)}</p>`:"")+
  `<div class="tags"><span class="tag ${x.l}">${x.l==="ALL"?"All MTL":x.l}</span>${lv}<span class="tag">${esc(x.lv)}</span><span class="tag ${a[0]}">${a[1]}</span><span class="tag">${esc(x.e)}</span><span class="tag">${esc(x.s)}</span>${x.ft?`<span class="tag">${x.ft}</span>`:""}${x.cp?`<button type="button" class="tag copyt" data-t="${esc(x.t)}">Copy title</button>`:""}${x.ab?`<a class="tag" style="text-decoration:underline" href="${esc(x.ab)}" target="_blank" rel="noopener">${x.abl||"Abstract"}</a>`:""}</div></li>`;
